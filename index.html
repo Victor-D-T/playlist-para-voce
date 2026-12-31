@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211421">
+<title>Para você, meu amor</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#ffece3;--muted:#d4b4bd;--accent:#f4b3a6;--line:rgba(255,220,210,.16);--surface:#302033}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 8% 0%,#593047 0,transparent 43%),radial-gradient(ellipse at 100% 80%,#392640 0,transparent 46%),#1b111e}
+main{max-width:1080px;margin:auto;padding:36px 24px 28px}
+.hero{text-align:center;padding:10px 0 32px}
+.heart{color:var(--accent);font-size:24px;line-height:1}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.21em;text-transform:uppercase;font-weight:600}
+h1,h2,blockquote{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(40px,6vw,70px);line-height:1.08;margin:12px 0;color:#ffe2d4}
+.hero p{color:var(--muted);font-size:16px;line-height:1.55;margin:0 auto;max-width:550px}
+.layout{display:grid;grid-template-columns:minmax(240px,310px) minmax(0,1fr);gap:20px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.035);overflow:hidden;min-width:0}
+.playlist{padding:18px 12px 12px}
+.playlist h2{font-size:24px;margin:0 8px 4px}
+.list-caption{font-size:12px;color:var(--muted);margin:0 8px 12px}
+#tracks{max-height:min(66vh,620px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#815567 transparent;padding-right:3px}
+.track{font:inherit;display:flex;align-items:center;gap:10px;width:100%;padding:10px 9px;text-align:left;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;margin:3px 0}
+.track:hover{background:rgba(255,255,255,.06)}
+.track.active{background:rgba(244,179,166,.13);border-color:rgba(244,179,166,.38)}
+.num{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:50%;color:var(--accent);background:rgba(255,255,255,.06);font-size:12px}
+.track strong{display:block;font-size:14px;line-height:1.3;font-weight:600}
+.track small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.card{position:sticky;top:16px;padding:clamp(20px,3.5vw,34px);background:linear-gradient(145deg,rgba(105,54,78,.7),rgba(43,29,51,.94))}
+.songhead{display:flex;align-items:center;gap:18px}
+.vinyl{width:72px;aspect-ratio:1;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:repeating-radial-gradient(circle,#302035 0 2px,#5d3a50 3px,#302035 4px);box-shadow:0 4px 15px #140d1a66}
+.vinyl span{display:grid;place-items:center;width:32%;aspect-ratio:1;border-radius:50%;background:#d88e88;color:#fff0e6;font-size:13px}
+.songhead h2{font-size:clamp(26px,3.6vw,42px);line-height:1.13;margin:5px 0 3px;overflow-wrap:anywhere}
+.artist{font-size:14px;color:var(--muted)}
+.quote{margin:22px 0 18px;padding-top:19px;border-top:1px solid var(--line)}
+blockquote{font-size:clamp(22px,2.6vw,31px);line-height:1.35;white-space:pre-line;margin:0}
+.translation{border-left:2px solid var(--accent);padding-left:13px;margin-top:17px;color:#e9c9c3;white-space:pre-line;font-size:15px;line-height:1.5}
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.listen{background:var(--accent);color:#321c28;border:0;border-radius:30px;padding:11px 16px;text-decoration:none;font-size:14px;font-weight:650}
+.nav{font:inherit;background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+.spacer{flex:1}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:25px 0 0}
+@media(max-width:700px){main{padding:23px 15px}.hero{padding-bottom:22px}.hero p{font-size:15px}.layout{display:flex;flex-direction:column;gap:14px}.card{order:-1;position:static;width:100%;padding:20px}.playlist{width:100%}#tracks{max-height:280px}.vinyl{width:54px}.songhead{gap:12px}.quote{margin:16px 0;padding-top:15px}.spacer{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.video-area{margin-top:20px;aspect-ratio:16/9;min-height:200px;border-radius:15px;overflow:hidden;background:#211526;position:relative;border:1px solid var(--line)}
+.video-area iframe,.video-area #ytplayer{width:100%;height:100%;border:0;display:block}
+.video-empty{width:100%;border:0;background:transparent;cursor:pointer;font:inherit;height:100%;min-height:200px;display:grid;place-content:center;text-align:center;padding:20px;color:var(--muted);font-size:14px}
+.video-empty strong{color:var(--ink);font-size:17px;margin-bottom:5px}
+.video-area iframe{width:100%;height:100%;position:absolute;inset:0;border:0}</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="heart">♥</div><div class="eyebrow">Uma playlist para nós</div><h1>Para você, meu amor</h1><p>Entre tantas músicas, escolhi estas para lembrar um pouquinho de tudo o que sinto por você.</p></header>
+<section class="layout" aria-label="Playlist romântica">
+<aside class="panel playlist"><h2>Nosso repertório</h2><p class="list-caption">26 músicas para escolher</p><div id="tracks"></div></aside>
+<article class="panel card">
+<div class="songhead"><div class="vinyl" aria-hidden="true"><span>♥</span></div><div><div class="eyebrow" id="index"></div><h2 id="title"></h2><div class="artist" id="artist"></div></div></div>
+<div class="video-area" id="video-area">
+<button class="video-empty" id="play-video" type="button"><strong>▶ Reproduzir no YouTube</strong><span>Toque para abrir o player aqui.</span></button>
+</div>
+<div class="quote" aria-live="polite"><blockquote id="quote"></blockquote><div class="translation" id="translation" hidden></div></div>
+<div class="actions"><span class="spacer"></span><button class="nav" id="prev" aria-label="Música anterior">←</button><button class="nav" id="next" aria-label="Próxima música">→</button></div>
+</article>
+</section>
+<footer>Feito com amor, para nós dois. ♥</footer>
+</main>
+<script>
+const songs=[{"title":"Tarzan","artist":"Trilha sonora • versão em português","quote":"Se as diferenças não nos separam\nNinguém vai nos separar","search":"Tarzan trilha sonora português","videoId":"AiO8jikNfG4"},{"title":"No One Like You","artist":"Scorpions","quote":"No one like you\nI can't wait for the nights with you","search":"Scorpions No One Like You","translation":"Tradução\nNinguém como você\nMal posso esperar pelas noites com você.","videoId":"JkllsTW1gZI"},{"title":"Monalisa","artist":"Jorge Vercillo","quote":"Paralisa\nCom seu olhar, Monalisa\nSeu quase rir ilumina\nTudo ao redor, minha vida","search":"Jorge Vercillo Monalisa","videoId":"ODX9ZdxFM5Y"},{"title":"Sensível Demais","artist":"Jorge Vercillo","quote":"Hoje eu tive medo de acordar de um sonho lindo\nGarantir, reter, guardar essa esperança\nAndo em paraísos, descaminhos, precipícios\nAo seu lado, eu vejo que ainda sou uma criança","search":"Jorge Vercillo Sensível Demais","videoId":"ENxNeNpLRLE"},{"title":"Eu Te Devoro","artist":"Djavan","quote":"Tudo que Deus criou pensando em você\nFez a Via Láctea, fez os dinossauros\nSem pensar em nada, fez a minha vida\nE te deu","search":"Djavan Eu Te Devoro","videoId":"_dnB4nWckxg"},{"title":"Sina","artist":"Djavan","quote":"Tocarei seu nome pra poder falar de amor\nMinha princesa, art-nouveau da natureza\nTudo o mais, pura beleza, jazz","search":"Djavan Sina","videoId":"5siQ-ml5lqY"},{"title":"I Don't Want to Miss a Thing","artist":"Aerosmith","quote":"Every moment spent with you\nIs a moment I treasure","search":"Aerosmith I Don't Want to Miss a Thing","translation":"Tradução\nCada momento ao seu lado\nÉ um momento que guardo como um tesouro.","videoId":"T-doQhcwDS8"},{"title":"Céu Azul","artist":"Charlie Brown Jr.","quote":"Hoje ninguém vai estragar meu dia\nSó vou gastar energia pra beijar sua boca","search":"Charlie Brown Jr Céu Azul","videoId":"0dLX40UMUKo"},{"title":"Stickwitu","artist":"The Pussycat Dolls","quote":"Seems like everybody's breakin' up\nAnd throwin' their love away\nBut I know I got a good thing right here\nThat's why I say, hey\nNobody gonna love me better\nI'ma stick wit' you forever","search":"The Pussycat Dolls Stickwitu","translation":"Tradução\nParece que todo mundo está terminando\nE jogando seu amor fora\nMas sei que tenho algo bom aqui\nPor isso eu digo, ei\nNinguém vai me amar melhor\nVou ficar com você para sempre.","videoId":"fk6XXlGFPUA"},{"title":"Cater 2 U","artist":"Destiny's Child","quote":"Baby, I see you working hard\nI wanna let you know I'm proud\nLet you know that I admire what you do\nDon't know if I need to reassure you\nMy life would be purposeless without you","search":"Destiny's Child Cater 2 U","translation":"Tradução\nAmor, vejo você se esforçando\nQuero dizer que tenho orgulho\nQuero que saiba que admiro o que você faz\nNão sei se preciso reafirmar isso\nMinha vida não teria propósito sem você.","videoId":"_vUXaGUA3Sk"},{"title":"Brown Eyes","artist":"Destiny's Child","quote":"Remember the first day when you took me out?\nWe had butterflies although we tried to hide it,\nAnd we both had a beautiful night.\nThe way we held each other's hand,\nThe way we talked, the way we laughed,\nIt felt so good to find true love","search":"Destiny's Child Brown Eyes","translation":"Tradução\nLembra do primeiro dia em que você me levou para sair?\nSentimos frio na barriga, embora tentássemos esconder\nE tivemos uma noite linda\nO jeito como demos as mãos\nComo conversamos, como rimos\nFoi tão bom encontrar o amor verdadeiro.","videoId":"VVFhM7Q9x44"},{"title":"Feeling Good","artist":"Nina Simone","quote":"Birds flying high, you know how I feel\nSun in the sky, you know how I feel\nBreeze driftin' on by, you know how I feel\nIt's a new dawn\nIt's a new day","search":"Nina Simone Feeling Good","translation":"Tradução\nPássaros voando alto, vocês sabem como me sinto\nSol no céu, você sabe como me sinto\nBrisa que passa, você sabe como me sinto\nÉ um novo amanhecer\nÉ um novo dia.","videoId":"duL1o-isHWY"},{"title":"Fly Me to the Moon","artist":"Frank Sinatra","quote":"Fill my heart with song\nAnd let me sing forevermore\nYou are all I long for","search":"Frank Sinatra Fly Me to the Moon","translation":"Tradução\nEncha meu coração de música\nE deixe-me cantar para sempre\nVocê é tudo o que desejo.","videoId":"CFitlj6wDtg"},{"title":"The Way You Look Tonight","artist":"Frank Sinatra","quote":"Yes, you're lovely\nWith your smile so warm\nAnd your cheeks so soft\nThere is nothing for me, but to love you","search":"Frank Sinatra The Way You Look Tonight","translation":"Tradução\nSim, você é encantadora\nCom seu sorriso tão caloroso\nE suas faces tão suaves\nSó me resta amar você.","videoId":"d6FWqjoMGL0"},{"title":"At Last","artist":"Etta James","quote":"I found a dream that I could speak to\nA dream that I can call my own","search":"Etta James At Last","translation":"Tradução\nEncontrei um sonho com quem pude conversar\nUm sonho que posso chamar de meu.","videoId":"YtZ-IgUjALo"},{"title":"La Vie en Rose","artist":"Édith Piaf","quote":"Quand il me prend dans ses bras\nQu'il me parle tout bas\nJe vois la vie en rose\nIl me dit des mots d'amour\nDes mots de tous les jours\nEt ça me fait quelque chose","search":"Édith Piaf La Vie en Rose","translation":"Tradução\nQuando ele me toma nos braços\nE fala baixinho comigo\nVejo a vida cor-de-rosa\nEle me diz palavras de amor\nPalavras de todos os dias\nE isso mexe comigo.","videoId":"OCVmZd1d4WI"},{"title":"Stand by Me","artist":"Ben E. King","quote":"I won't cry, I won't cry\nNo, I won't shed a tear\nJust as long as you stand, stand by me","search":"Ben E King Stand by Me","translation":"Tradução\nNão vou chorar, não vou chorar\nNão, não derramarei uma lágrima\nEnquanto você ficar, ficar ao meu lado.","videoId":"VF0rHKFL43I"},{"title":"Hymne à l'amour","artist":"Édith Piaf","quote":"Tant qu'l'amour inondera mes matins\nTant qu'mon corps frémira sous tes mains\nPeu m'importent les problèmes","search":"Édith Piaf Hymne à l'amour","translation":"Tradução\nEnquanto o amor inundar minhas manhãs\nEnquanto meu corpo estremecer sob suas mãos\nPouco me importam os problemas.","videoId":"xwNC8Bx6ufo"},{"title":"Dernière danse","artist":"Indila","quote":"Sans toi ma vie n'est qu'un décor qui brille, vide de sens","search":"Indila Dernière danse","translation":"Tradução\nSem você, minha vida é apenas um cenário que brilha, vazio de sentido.","videoId":"GgTGpx3tTE4"},{"title":"Só Hoje","artist":"Jota Quest","quote":"Hoje eu preciso te encontrar de qualquer jeito\nNem que seja só pra te levar pra casa\nDepois de um dia normal","search":"Jota Quest Só Hoje","videoId":"m-riTfW3qkI"},{"title":"Vem Ser Minha","artist":"Charlie Brown Jr.","quote":"Eu perguntei: tá tudo bem?\nEla sorriu, disse que sim\nTá tudo bom pra ela\nEntão tá tudo bom pra mim","search":"Charlie Brown Jr Vem Ser Minha","videoId":"xsR4gtwvcRI"},{"title":"Vamos Fugir","artist":"Skank","quote":"Vamos fugir\nPra onde quer que você vá\nQue você me carregue","search":"Skank Vamos Fugir","videoId":"-lhOdTX2h1I"},{"title":"Te Ver","artist":"Skank","quote":"Te ver e não te querer\nÉ improvável, é impossível","search":"Skank Te Ver","videoId":"fwgwPmghIV0"},{"title":"Yellow","artist":"Coldplay","quote":"Do you know\nYou know I love you so?","search":"Coldplay Yellow","translation":"Tradução\nVocê sabe\nVocê sabe que eu te amo tanto?","videoId":"_V6i4qYN2_8"},{"title":"I Want to Know What Love Is","artist":"Foreigner","quote":"I wanna know what love is\nI want you to show me\nI wanna feel what love is\nI know you can show me","search":"Foreigner I Want to Know What Love Is","translation":"Tradução\nQuero saber o que é o amor\nQuero que você me mostre\nQuero sentir o que é o amor\nSei que você pode me mostrar.","videoId":"9AKmtwzJ3gQ"},{"title":"Wonderful Tonight","artist":"Eric Clapton","quote":"And then she asks me: Do you feel alright?\nAnd I say: Yes, I feel wonderful tonight\nI feel wonderful\nBecause I see the love light in your eyes\nAnd the wonder of it all\nIs that you just don't realize\nHow much I love you","search":"Eric Clapton Wonderful Tonight","translation":"Tradução\nE então ela me pergunta se estou bem\nE respondo que me sinto maravilhoso esta noite\nEu me sinto maravilhoso\nPorque vejo a luz do amor nos seus olhos\nE o mais lindo de tudo\nÉ que você nem percebe\nO quanto eu te amo.","videoId":"d4_QuMkOdCI"}];
+let current=0;
+const el=id=>document.getElementById(id);
+function playVideo(){
+ const frame=document.createElement('iframe');
+ frame.title='YouTube — '+songs[current].title;
+ frame.src='https://www.youtube.com/embed/'+songs[current].videoId+'?autoplay=1&playsinline=1';
+ frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.allowFullscreen=true;
+ el('video-area').replaceChildren(frame);
+}
+function resetPlayer(){
+ const button=document.createElement('button');
+ button.className='video-empty';button.id='play-video';button.type='button';
+ const title=document.createElement('strong');title.textContent='▶ Reproduzir no YouTube';
+ const caption=document.createElement('span');caption.textContent='Toque para abrir o player aqui.';
+ button.append(title,caption);el('video-area').replaceChildren(button);
+ button.onclick=playVideo;
+}
+function show(i,autoplay=true){
+ current=(i+songs.length)%songs.length;
+ const s=songs[current];
+ el('index').textContent='Faixa '+String(current+1).padStart(2,'0')+' / '+songs.length;
+ el('title').textContent=s.title;el('artist').textContent=s.artist;
+ el('quote').textContent=s.quote;el('translation').hidden=!s.translation;el('translation').textContent=s.translation||'';
+ document.querySelectorAll('.track').forEach((b,j)=>{b.classList.toggle('active',j===current);b.setAttribute('aria-pressed',String(j===current))});
+ if(autoplay) playVideo(); else resetPlayer();
+}
+songs.forEach((s,i)=>{
+ const b=document.createElement('button');b.className='track';
+ const n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');
+ const info=document.createElement('span'),t=document.createElement('strong'),a=document.createElement('small');
+ t.textContent=s.title;a.textContent=s.artist;info.append(t,a);b.append(n,info);b.onclick=()=>show(i);el('tracks').append(b);
+});
+el('prev').onclick=()=>show(current-1);el('next').onclick=()=>show(current+1);
+el('play-video').onclick=playVideo;
+show(0,false);
+</script>
+</body>
+</html>
+
+

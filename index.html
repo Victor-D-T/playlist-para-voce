@@ -9,8 +9,8 @@
 @media(max-height:650px){.gate-inner{padding:10px}.gate h1{font-size:43px;margin:10px 0}.gift-wrap{transform:scale(.72);margin:-12px auto -20px;animation:none}.gate-foot{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}}
 /* Arte em camadas: a mesma tampa com laço se ergue, e a luz revela a página. */
-.gate{isolation:isolate;transition:opacity .55s ease 2.15s,visibility 0s linear 2.7s}
-.gate.is-opening{opacity:0;visibility:hidden;transition:opacity .55s ease 2.15s,visibility 0s linear 2.7s}
+.gate{isolation:isolate;transition:opacity .35s ease 2.1s,visibility 0s linear 2.45s}
+.gate.is-opening{opacity:0;visibility:hidden;transition:opacity .35s ease 2.1s,visibility 0s linear 2.45s}
 .gift-wrap{position:relative;width:min(300px,65vw,34vh);height:auto;aspect-ratio:1;margin:22px auto 20px;perspective:none;filter:drop-shadow(0 22px 25px #16090c88);animation:present-idle 5s ease-in-out infinite;transform:none;transform-origin:50% 57%}
 @keyframes present-idle{50%{transform:translateY(-7px)}}
 .gift-half{position:absolute;inset:0;background:url('presente.png') center/contain no-repeat;will-change:transform,opacity}
@@ -90,7 +90,7 @@ el('open-gift').addEventListener('click',()=>{
  light.style.setProperty('--light-y',((rect.top+rect.height*.55)/innerHeight*100)+'%');
  gate.classList.add('is-opening');el('open-gift').disabled=true;
  if(!reduced)light.classList.add('active');
- setTimeout(()=>{gate.hidden=true;},reduced?0:2700);
- setTimeout(()=>{light.hidden=true;experience.inert=false;document.body.classList.remove('locked');el('title').setAttribute('tabindex','-1');el('title').focus({preventScroll:true});},reduced?0:2700);
+ setTimeout(()=>{gate.hidden=true;},reduced?0:2500);
+ setTimeout(()=>{light.hidden=true;experience.inert=false;document.body.classList.remove('locked');el('title').setAttribute('tabindex','-1');el('title').focus({preventScroll:true});},reduced?0:2500);
 });
 </script></body></html>

@@ -31,6 +31,16 @@
 @media(max-width:750px){.gift-wrap{width:min(280px,68vw,32vh);margin:15px auto 16px;transform:none}}
 @media(max-height:650px){.gift-wrap{width:min(220px,30vh);margin:0 auto;transform:none}}
 @media(prefers-reduced-motion:reduce){.gift-wrap{animation:none}.reveal-light.active{animation:none}}
+/* Abertura editorial da playlist: alinhamento central sem afetar a tela do presente. */
+.hero{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;padding:clamp(52px,6vw,82px) 0 clamp(44px,5vw,62px)}
+.hero>div:first-child{width:100%;max-width:760px}
+.hero h1{margin:18px auto 20px;text-wrap:balance}
+.hero p{margin:0 auto;max-width:460px;text-wrap:pretty}
+.hero-mark{display:block;margin-top:23px;font-size:16px;letter-spacing:.02em;color:#c3a283}
+.hero-mark::before,.hero-mark::after{content:"";display:inline-block;vertical-align:middle;width:38px;height:1px;background:var(--line);margin:0 13px}
+.song-details>div:first-child{min-width:0}.nav{min-width:44px;min-height:44px}.track{min-height:56px}.player-count,.num{font-variant-numeric:tabular-nums}
+.track-list{overscroll-behavior:contain}.track strong,.track small{overflow-wrap:anywhere}
+@media(max-width:750px){.hero{display:flex;padding:43px 0 36px}.hero h1{margin:14px auto 17px}.hero-mark{display:block;margin-top:19px;font-size:14px}.hero-mark::before,.hero-mark::after{width:25px}.song-details h2{font-size:clamp(28px,7.5vw,38px)}.navigation{gap:6px}}
 </style></head><body class="locked">
 <section class="gate" id="gate" aria-label="Uma surpresa para você"><div class="gate-inner"><div class="eyebrow">Uma surpresa feita com carinho</div><h1>Para você, meu amor</h1><p class="gate-copy">Algumas coisas merecem uma trilha sonora.</p><div class="gift-wrap" id="gift" aria-hidden="true"><div class="gift-rays"></div><div class="gift-half gift-base"></div><div class="gift-half gift-lid"></div></div><button class="open-btn" id="open-gift" type="button">Abrir meu presente <span aria-hidden="true">&nbsp; ↗</span></button><div class="gate-foot">Feito com amor, para nós dois. ♥</div></div></section>
 <div class="reveal-light" id="reveal-light" aria-hidden="true"></div>
